@@ -1,0 +1,11 @@
+{
+    "name": "Cek BB Ideal",
+    "short_name": "BB Ideal",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#f3f5f4",
+    "theme_color": "#0c7c54",
+    "icons": [
+    { "src": "logo.png", "sizes": "1024x1024", "type": "image/png" }
+]
+}

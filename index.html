@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cek BB Ideal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+  <main class="wrap">
+    <div class="grid is-empty" id="layout-grid">
+      <!-- Form Input -->
+      <section class="card">
+        <h1 class="title">Cek BB Ideal</h1>
+        <p class="subtitle">Masukkan data di bawah untuk hitung berat ideal dan IMT kamu.</p>
+
+        <form id="calc-form" class="form" novalidate>
+          <div class="field">
+            <label for="input-nama">Nama (opsional)</label>
+            <input id="input-nama" type="text" maxlength="30" placeholder="Misal: Aman" autocomplete="given-name" />
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="input-usia">Usia (tahun)</label>
+              <input id="input-usia" type="number" inputmode="numeric" min="5" max="110" placeholder="21" />
+              <span class="err" id="err-usia"></span>
+            </div>
+
+            <fieldset class="field gender-field">
+              <legend>Jenis kelamin</legend>
+              <div class="segmented" role="radiogroup">
+                <label class="seg-opt">
+                  <input type="radio" name="kelamin" value="LK" checked />
+                  <span>Pria</span>
+                </label>
+                <label class="seg-opt">
+                  <input type="radio" name="kelamin" value="PR" />
+                  <span>Wanita</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="input-tb">Tinggi badan (cm)</label>
+              <input id="input-tb" type="number" inputmode="decimal" min="105" max="230" step="0.5" placeholder="170" />
+              <span class="err" id="err-tb"></span>
+            </div>
+
+            <div class="field">
+              <label for="input-bb">Berat badan (kg)</label>
+              <input id="input-bb" type="number" inputmode="decimal" min="15" max="250" step="0.1" placeholder="65" />
+              <span class="err" id="err-bb"></span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Cek Sekarang</button>
+            <button type="button" id="btn-reset" class="btn btn-secondary">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Kartu Hasil (disembunyikan saat awal buka) -->
+      <section class="card result-card" id="result-card" aria-live="polite" hidden>
+        <div class="res-top">
+          <div class="profile">
+            <div class="monogram" id="res-monogram">A</div>
+            <div class="profile-text">
+              <h2 class="res-name" id="res-name">Aman</h2>
+              <p class="res-meta" id="res-meta">Pria · 23 th · 176 cm · 73 kg</p>
+            </div>
+          </div>
+          <span id="res-badge" class="status-pill is-normal">NORMAL</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <span class="kpi-label">BB Ideal (Broca)</span>
+            <strong class="kpi-value accent" id="res-ideal">69 – 73 kg</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Nilai IMT (BMI)</span>
+            <strong class="kpi-value" id="res-imt">23.6</strong>
+          </div>
+        </div>
+
+        <div class="meter">
+          <div class="meter-track" aria-hidden="true">
+            <div class="zone z-under"></div>
+            <div class="zone z-normal"></div>
+            <div class="zone z-over"></div>
+            <div class="zone z-obese"></div>
+            <div id="imt-pointer" class="meter-pointer" style="left: 50%;"></div>
+          </div>
+          <div class="meter-labels" aria-hidden="true">
+            <span>Kurus</span>
+            <span>18.5</span>
+            <span>25.0</span>
+            <span>27.0</span>
+            <span>Obesitas</span>
+          </div>
+        </div>
+
+        <div class="advice" id="res-advice">
+          <p class="advice-summary" id="res-advice-summary">
+            Berat badanmu sudah berada di rentang ideal.
+          </p>
+          <ul class="advice-tips" id="res-advice-tips"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
