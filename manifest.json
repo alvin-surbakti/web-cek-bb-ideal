@@ -1,11 +1,26 @@
 {
-    "name": "Cek BB Ideal",
-    "short_name": "BB Ideal",
-    "start_url": "./index.html",
-    "display": "standalone",
-    "background_color": "#f3f5f4",
-    "theme_color": "#0c7c54",
-    "icons": [
-    { "src": "logo.png", "sizes": "1024x1024", "type": "image/png" }
-]
+  "id": "/",
+  "name": "Cek BB Ideal",
+  "short_name": "BB Ideal",
+  "description": "Hitung rentang berat badan ideal, IMT, lemak tubuh, kebutuhan kalori, air harian, dan zona detak jantung secara offline.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f7f5",
+  "theme_color": "#f6f7f5",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }

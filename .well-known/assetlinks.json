@@ -1,8 +1,12 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "app.netlify.cek_bb_ideal.twa",
-        "sha256_cert_fingerprints": ["AC:82:4B:4E:E5:F0:07:DC:95:47:0B:3A:F6:4E:90:6C:44:67:0F:29:A6:8D:38:52:2E:3B:F4:04:90:10:CD:C2"]
-      }
-    }]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.netlify.cek_bb_ideal.twa",
+      "sha256_cert_fingerprints": [
+        "GANTI_DENGAN_SHA256_DARI_KEYSTORE_ATAU_PWABUILDER"
+      ]
+    }
+  }
+]
