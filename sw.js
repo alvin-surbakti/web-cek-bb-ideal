@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bb-ideal-v1';
+const CACHE_NAME = 'bb-ideal-v2';
 const ASSETS = [
   './',
   './index.html',
