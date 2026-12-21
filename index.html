@@ -1,125 +1,323 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cek BB Ideal</title>
+  <meta name="description" content="Hitung rentang berat badan ideal, IMT, lemak tubuh, kebutuhan kalori, air harian, dan zona detak jantung secara offline." />
+  <meta name="theme-color" content="#f6f7f5" />
+  <title>BB Ideal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="logo.png" />
 </head>
 <body>
-  <main class="wrap">
-    <div class="grid is-empty" id="layout-grid">
-      <!-- Form Input -->
-      <section class="card">
-        <h1 class="title">Cek BB Ideal</h1>
-        <p class="subtitle">Masukkan data di bawah untuk hitung berat ideal dan IMT kamu.</p>
+  <a href="#main-content" class="skip-link" data-i18n="skipLink">Lewati ke konten utama</a>
 
-        <form id="calc-form" class="form" novalidate>
-          <div class="field">
-            <label for="input-nama">Nama (opsional)</label>
-            <input id="input-nama" type="text" maxlength="30" placeholder="Misal: Aman" autocomplete="given-name" />
-          </div>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">BB</span>
+        <span class="brand-name">BB Ideal</span>
+      </div>
+      <div class="top-controls">
+        <button type="button" id="btn-lang" class="ctrl-btn mono" aria-label="Switch language">ID</button>
+        <button type="button" id="btn-theme" class="ctrl-btn icon-only" aria-label="Ganti tema gelap atau terang"></button>
+      </div>
+    </header>
 
-          <div class="row">
-            <div class="field">
-              <label for="input-usia">Usia (tahun)</label>
-              <input id="input-usia" type="number" inputmode="numeric" min="5" max="110" placeholder="21" />
-              <span class="err" id="err-usia"></span>
-            </div>
+    <nav class="tabs" role="tablist" aria-label="Navigasi utama">
+      <button type="button" class="tab-btn is-active" id="tab-calc" data-tab="calc" role="tab" aria-selected="true" aria-controls="panel-calc" data-i18n="tabCalc">Hitung</button>
+      <button type="button" class="tab-btn" id="tab-tracker" data-tab="tracker" role="tab" aria-selected="false" aria-controls="panel-tracker" data-i18n="tabTracker">Pelacak</button>
+      <button type="button" class="tab-btn" id="tab-guide" data-tab="guide" role="tab" aria-selected="false" aria-controls="panel-guide" data-i18n="tabGuide">Zona</button>
+    </nav>
 
-            <fieldset class="field gender-field">
-              <legend>Jenis kelamin</legend>
-              <div class="segmented" role="radiogroup">
-                <label class="seg-opt">
-                  <input type="radio" name="kelamin" value="LK" checked />
-                  <span>Pria</span>
-                </label>
-                <label class="seg-opt">
-                  <input type="radio" name="kelamin" value="PR" />
-                  <span>Wanita</span>
-                </label>
+    <main id="main-content">
+      <!-- TAB 1: HITUNG -->
+      <section class="tab-panel" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc">
+        <div class="calc-grid is-empty" id="layout-grid">
+          <div class="panel">
+            <h1 class="page-title" data-i18n="title">Kalkulator BB &amp; Kalori</h1>
+            <p class="page-lead" data-i18n="subtitle">Masukkan data tubuh untuk melihat rentang berat ideal, IMT, lemak tubuh, dan target kalori harian.</p>
+
+            <form id="calc-form" class="form" novalidate>
+              <div class="field">
+                <label for="input-nama" data-i18n="labelName">Nama (opsional)</label>
+                <input id="input-nama" type="text" maxlength="30" placeholder="Contoh: Ronal" autocomplete="given-name" />
               </div>
-            </fieldset>
+
+              <div class="row-2">
+                <div class="field">
+                  <label for="input-usia" data-i18n="labelAge">Usia (tahun)</label>
+                  <input id="input-usia" type="number" inputmode="numeric" min="5" max="110" placeholder="21" />
+                  <span class="err" id="err-usia"></span>
+                </div>
+
+                <fieldset class="field gender-field">
+                  <legend data-i18n="labelGender">Jenis kelamin</legend>
+                  <div class="segmented" role="radiogroup">
+                    <label class="seg-opt">
+                      <input type="radio" name="kelamin" value="LK" checked />
+                      <span data-i18n="male">Pria</span>
+                    </label>
+                    <label class="seg-opt">
+                      <input type="radio" name="kelamin" value="PR" />
+                      <span data-i18n="female">Wanita</span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="row-2">
+                <div class="field">
+                  <label for="input-tb" data-i18n="labelHeight">Tinggi (cm)</label>
+                  <input id="input-tb" type="number" inputmode="decimal" min="105" max="230" step="0.5" placeholder="170" />
+                  <span class="err" id="err-tb"></span>
+                </div>
+
+                <div class="field">
+                  <label for="input-bb" data-i18n="labelWeight">Berat (kg)</label>
+                  <input id="input-bb" type="number" inputmode="decimal" min="15" max="250" step="0.1" placeholder="65" />
+                  <span class="err" id="err-bb"></span>
+                </div>
+              </div>
+
+              <div class="row-2">
+                <div class="field">
+                  <label for="input-activity" data-i18n="labelActivity">Aktivitas</label>
+                  <select id="input-activity">
+                    <option value="1.2" data-i18n="actSedentary">Jarang gerak</option>
+                    <option value="1.375" selected data-i18n="actLight">Ringan (1–3x/mgg)</option>
+                    <option value="1.55" data-i18n="actMod">Sedang (3–5x/mgg)</option>
+                    <option value="1.725" data-i18n="actActive">Aktif (6–7x/mgg)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="input-goal" data-i18n="labelGoal">Tujuan</label>
+                  <select id="input-goal">
+                    <option value="cut" data-i18n="goalCut">Turun berat</option>
+                    <option value="maintain" selected data-i18n="goalMaintain">Jaga berat</option>
+                    <option value="bulk" data-i18n="goalBulk">Naik berat</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="actions">
+                <button type="submit" class="btn btn-primary" data-i18n="btnCheck">Hitung hasil</button>
+                <button type="button" id="btn-reset" class="btn btn-secondary" data-i18n="btnReset">Reset</button>
+              </div>
+            </form>
           </div>
 
-          <div class="row">
-            <div class="field">
-              <label for="input-tb">Tinggi badan (cm)</label>
-              <input id="input-tb" type="number" inputmode="decimal" min="105" max="230" step="0.5" placeholder="170" />
-              <span class="err" id="err-tb"></span>
+          <!-- HASIL -->
+          <div class="panel result-panel" id="result-card" aria-live="polite" hidden>
+            <div class="res-head">
+              <div class="profile">
+                <div class="monogram" id="res-monogram" aria-hidden="true">R</div>
+                <div class="profile-text">
+                  <h2 class="res-name" id="res-name">Pengguna</h2>
+                  <p class="res-meta mono" id="res-meta">Pria · 21 th · 170 cm · 65 kg</p>
+                </div>
+              </div>
+              <span id="res-status" class="status-tag is-normal">NORMAL</span>
             </div>
 
-            <div class="field">
-              <label for="input-bb">Berat badan (kg)</label>
-              <input id="input-bb" type="number" inputmode="decimal" min="15" max="250" step="0.1" placeholder="65" />
-              <span class="err" id="err-bb"></span>
+            <div class="primary-metric">
+              <span class="metric-label" data-i18n="kpiIdeal">Rentang BB ideal (Broca)</span>
+              <strong class="metric-hero mono" id="res-ideal">63 – 67 kg</strong>
             </div>
-          </div>
 
-          <div class="actions">
-            <button type="submit" class="btn btn-primary">Cek Sekarang</button>
-            <button type="button" id="btn-reset" class="btn btn-secondary">Reset</button>
+            <dl class="metric-grid">
+              <div class="metric-cell">
+                <dt data-i18n="kpiBmi">IMT (BMI)</dt>
+                <dd class="mono" id="res-imt">22.5</dd>
+              </div>
+              <div class="metric-cell">
+                <dt id="lbl-bf-dt" data-i18n="kpiBf">Est. lemak tubuh</dt>
+                <dd class="mono" id="res-bf">15.4%</dd>
+              </div>
+              <div class="metric-cell">
+                <dt data-i18n="kpiWater">Air harian</dt>
+                <dd class="mono" id="res-water">2.1 L</dd>
+              </div>
+              <div class="metric-cell">
+                <dt data-i18n="kpiBmr">BMR dasar</dt>
+                <dd class="mono" id="res-bmr">1640 kcal</dd>
+              </div>
+            </dl>
+
+            <div class="section-block">
+              <div class="meter-head">
+                <span class="metric-label" data-i18n="meterTitle">Posisi IMT</span>
+                <span class="mono muted-sm" id="res-water-glass">9 gelas</span>
+              </div>
+              <div class="meter-track" aria-hidden="true">
+                <div class="zone z-under"></div>
+                <div class="zone z-normal"></div>
+                <div class="zone z-over"></div>
+                <div class="zone z-obese"></div>
+                <div id="imt-pointer" class="meter-pointer" style="left: 50%;"></div>
+              </div>
+              <div class="meter-labels mono" aria-hidden="true">
+                <span data-i18n="lblUnder">Kurus</span>
+                <span>18.5</span>
+                <span>25.0</span>
+                <span>27.0</span>
+                <span data-i18n="lblObese">Obesitas</span>
+              </div>
+            </div>
+
+            <div class="section-block">
+              <div class="meter-head">
+                <span class="metric-label" data-i18n="kpiCal">Target kalori harian</span>
+                <strong class="mono cal-total" id="res-cal">2255 kcal</strong>
+              </div>
+              <div class="macro-bar" aria-hidden="true">
+                <span class="mb-p" id="macro-bar-p" style="width: 25%;"></span>
+                <span class="mb-c" id="macro-bar-c" style="width: 50%;"></span>
+                <span class="mb-f" id="macro-bar-f" style="width: 25%;"></span>
+              </div>
+              <div class="macro-legend">
+                <div><i class="dot dot-p"></i><span data-i18n="macroProtein">Protein</span> <strong class="mono" id="res-protein">141g</strong></div>
+                <div><i class="dot dot-c"></i><span data-i18n="macroCarbs">Karbo</span> <strong class="mono" id="res-carbs">282g</strong></div>
+                <div><i class="dot dot-f"></i><span data-i18n="macroFat">Lemak</span> <strong class="mono" id="res-fat">63g</strong></div>
+              </div>
+            </div>
+
+            <div class="advice" id="res-advice">
+              <p class="advice-summary" id="res-advice-summary"></p>
+              <ul class="advice-tips" id="res-advice-tips"></ul>
+            </div>
+
+            <button type="button" id="btn-share" class="btn btn-secondary btn-block">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+              <span data-i18n="btnShare">Salin ringkasan</span>
+            </button>
           </div>
-        </form>
+        </div>
       </section>
 
-      <!-- Kartu Hasil (disembunyikan saat awal buka) -->
-      <section class="card result-card" id="result-card" aria-live="polite" hidden>
-        <div class="res-top">
-          <div class="profile">
-            <div class="monogram" id="res-monogram">A</div>
-            <div class="profile-text">
-              <h2 class="res-name" id="res-name">Aman</h2>
-              <p class="res-meta" id="res-meta">Pria · 23 th · 176 cm · 73 kg</p>
+      <!-- TAB 2: PELACAK -->
+      <section class="tab-panel" id="panel-tracker" role="tabpanel" aria-labelledby="tab-tracker" hidden>
+        <div class="two-col">
+          <div class="panel">
+            <h2 class="sec-title" data-i18n="goalTrackerTitle">Target berat badan</h2>
+            <p class="sec-sub" data-i18n="goalTrackerSub">Catat target berat dan pantau selisih dari pengukuran terakhir.</p>
+
+            <div class="inline-form">
+              <label for="input-target-bb" class="sr-only" data-i18n="goalInputLabel">Target berat (kg)</label>
+              <input id="input-target-bb" type="number" inputmode="decimal" min="20" max="250" step="0.1" placeholder="65" />
+              <button type="button" id="btn-save-goal" class="btn btn-primary" data-i18n="btnSaveGoal">Simpan target</button>
+            </div>
+
+            <div class="tracker-stat">
+              <div class="progress-meta mono">
+                <span id="goal-current-lbl">Saat ini: - kg</span>
+                <span id="goal-target-lbl">Target: - kg</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="goal-bar-fill" style="width: 0%;"></div>
+              </div>
+              <p class="progress-note" id="goal-note"></p>
             </div>
           </div>
-          <span id="res-badge" class="status-pill is-normal">NORMAL</span>
-        </div>
 
-        <div class="kpi-grid">
-          <div class="kpi-box">
-            <span class="kpi-label">BB Ideal (Broca)</span>
-            <strong class="kpi-value accent" id="res-ideal">69 – 73 kg</strong>
-          </div>
-          <div class="kpi-box">
-            <span class="kpi-label">Nilai IMT (BMI)</span>
-            <strong class="kpi-value" id="res-imt">23.6</strong>
-          </div>
-        </div>
+          <div class="panel">
+            <h2 class="sec-title" data-i18n="waterTrackerTitle">Asupan air harian</h2>
+            <p class="sec-sub" data-i18n="waterTrackerSub">1 gelas = 250 ml. Angka kembali ke 0 setiap pergantian hari.</p>
 
-        <div class="meter">
-          <div class="meter-track" aria-hidden="true">
-            <div class="zone z-under"></div>
-            <div class="zone z-normal"></div>
-            <div class="zone z-over"></div>
-            <div class="zone z-obese"></div>
-            <div id="imt-pointer" class="meter-pointer" style="left: 50%;"></div>
-          </div>
-          <div class="meter-labels" aria-hidden="true">
-            <span>Kurus</span>
-            <span>18.5</span>
-            <span>25.0</span>
-            <span>27.0</span>
-            <span>Obesitas</span>
+            <div class="water-readout">
+              <strong class="water-big mono" id="water-count">0 / 8</strong>
+              <span class="mono muted-sm" id="water-ml">0 / 2000 ml</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill is-water" id="water-bar-fill" style="width: 0%;"></div>
+            </div>
+
+            <div class="water-actions">
+              <button type="button" id="btn-water-minus" class="btn btn-secondary mono" aria-label="Kurangi 1 gelas">-1</button>
+              <button type="button" id="btn-water-plus" class="btn btn-primary" data-i18n="btnAddGlass">Catat +250 ml</button>
+              <button type="button" id="btn-water-reset" class="btn btn-secondary" data-i18n="btnReset">Reset</button>
+            </div>
           </div>
         </div>
 
-        <div class="advice" id="res-advice">
-          <p class="advice-summary" id="res-advice-summary">
-            Berat badanmu sudah berada di rentang ideal.
-          </p>
-          <ul class="advice-tips" id="res-advice-tips"></ul>
+        <div class="panel trend-panel" id="trend-box" hidden>
+          <div class="panel-head">
+            <h2 class="sec-title" data-i18n="trendTitle">Tren berat badan</h2>
+            <span class="mono muted-sm" id="trend-delta"></span>
+          </div>
+          <svg id="trend-svg" class="trend-svg" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Grafik tren berat badan"></svg>
+        </div>
+
+        <div class="panel history-panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="sec-title" data-i18n="historyTitle">Riwayat pengukuran</h2>
+              <p class="sec-sub mb-0" data-i18n="historySub">Disimpan offline di perangkat ini (maks. 20 entri).</p>
+            </div>
+            <button type="button" id="btn-clear-history" class="btn-link-danger" data-i18n="clearAll" hidden>Hapus semua</button>
+          </div>
+          <div id="history-list" class="history-list"></div>
         </div>
       </section>
-    </div>
-  </main>
 
+      <!-- TAB 3: ZONA & PANDUAN -->
+      <section class="tab-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+        <div class="two-col">
+          <div class="panel">
+            <h2 class="sec-title" data-i18n="hrTitle">Zona detak jantung</h2>
+            <p class="sec-sub" id="hr-sub"></p>
+            <div class="flat-list" id="hr-zones"></div>
+          </div>
+
+          <div class="panel">
+            <h2 class="sec-title" data-i18n="refTitle">Standar IMT &amp; panduan</h2>
+            <p class="sec-sub" data-i18n="refSub">Kategori Indeks Massa Tubuh yang dipakai aplikasi ini.</p>
+
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thCategory">Kategori</th>
+                  <th class="num" data-i18n="thRange">Rentang IMT</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="status-tag is-warn" data-i18n="lblUnder">Kurus</span></td>
+                  <td class="num mono">&lt; 18.5</td>
+                </tr>
+                <tr>
+                  <td><span class="status-tag is-normal" data-i18n="lblNormal">Normal</span></td>
+                  <td class="num mono">18.5 – 25.0</td>
+                </tr>
+                <tr>
+                  <td><span class="status-tag is-warn" data-i18n="lblOver">Berlebih</span></td>
+                  <td class="num mono">25.1 – 27.0</td>
+                </tr>
+                <tr>
+                  <td><span class="status-tag is-danger" data-i18n="lblObese">Obesitas</span></td>
+                  <td class="num mono">&gt; 27.0</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <ul class="guide-tips" id="guide-tips-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span data-i18n="footerNote">Hasil bersifat estimasi kebugaran umum, bukan diagnosis medis.</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <script src="script.js"></script>
 </body>
 </html>
